@@ -1,5 +1,16 @@
 # FlowchartBuilder
 
+[![license MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![C#](https://img.shields.io/badge/C%23-239120)
+![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet&logoColor=white)
+![WinForms](https://img.shields.io/badge/WinForms-512BD4)
+![Windows](https://img.shields.io/badge/Windows-0078D6)
+
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/makarov-mm?style=flat&logo=github)](https://github.com/sponsors/makarov-mm)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/makarov-mm/)
+[![Threads](https://img.shields.io/badge/Threads-000000?logo=threads&logoColor=white)](https://www.threads.net/@m.m.makarov)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/m.m.makarov/)
+
 FlowchartBuilder is a Windows diagram editor with an infinite canvas. Draw an algorithm and follow a generated Python line back to its block, step through the events in a state machine, or enter test data against a SQLite schema drawn on the canvas. The electrical tools use the same editor to wire up a circuit and plot its response.
 
 ![Voltage doubler schematic in FlowchartBuilder with the circuit simulator plotting output voltage over time](screenshot.png)
@@ -278,6 +289,4 @@ Copyright © 2008-2026 Mykhailo Makarov. Distributed under the [MIT License](LIC
 
 ## Support
 
-If you found this project interesting or useful, you can support my work:
-
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/makarov-mm?style=flat&logo=github)](https://github.com/sponsors/makarov-mm)
+If you found this project interesting or useful, you can [support my work on GitHub Sponsors](https://github.com/sponsors/makarov-mm).
