@@ -40,10 +40,15 @@ public abstract class ElectricalGlyph : BlockGlyph
     // The same symbol geometry is used by the palette, editor, export and print.
     protected abstract void DrawSymbol(SymbolDrawing symbol);
 
+    // Electrical symbols place their terminals on whole-pixel half extents.
+    protected override SizeF PortHalfSize(bool scaled) =>
+        new((scaled ? ScaledWidth : Width) / 2, (scaled ? ScaledHeight : Height) / 2);
+
     protected override void DrawGlyph(Canvas canvas)
     {
         var box = ScaledBounds;
-        DrawSymbol(new SymbolDrawing(canvas, new(ScaledX, ScaledY), ScaledWidth / 2, ScaledHeight / 2, BorderColor, ScaledBorderWidth));
+        var half = PortHalfSize(scaled: true);
+        DrawSymbol(new SymbolDrawing(canvas, new(ScaledX, ScaledY), half.Width, half.Height, BorderColor, ScaledBorderWidth));
         var font = TextStyle.FromFont(TextFont).Scale(ScaleFactor);
         float labelHeight = box.Height * 0.26f;
         canvas.DrawText(Caption, font, new RectangleF(box.Left, box.Top, box.Width, labelHeight), ForegroundColor,

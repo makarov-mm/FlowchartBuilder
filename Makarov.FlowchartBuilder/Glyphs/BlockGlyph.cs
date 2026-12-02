@@ -306,12 +306,14 @@ public class BlockGlyph : AbstractGlyph
 
     public PointF[] LinkPointsScaled => [.. Enumerable.Range(0, Ports.Count).Select(i => PortPosition(i, scaled: true))];
 
+    protected virtual SizeF PortHalfSize(bool scaled) =>
+        new((scaled ? ScaledWidth : Width) / 2f, (scaled ? ScaledHeight : Height) / 2f);
+
     public PointF PortPosition(int index, bool scaled)
     {
         PointF anchor = Ports[Math.Clamp(index, 0, Ports.Count - 1)].Anchor;
-        float dx = anchor.X * ((scaled ? ScaledWidth : Width) / 2);
-        float dy = anchor.Y * ((scaled ? ScaledHeight : Height) / 2);
-        PointF offset = RotateVector(dx, dy);
+        var half = PortHalfSize(scaled);
+        PointF offset = RotateVector(anchor.X * half.Width, anchor.Y * half.Height);
         return new PointF((scaled ? ScaledX : X) + offset.X, (scaled ? ScaledY : Y) + offset.Y);
     }
 
